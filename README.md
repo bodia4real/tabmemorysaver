@@ -20,6 +20,12 @@ A Chrome extension that automatically manages inactive browser tabs to save memo
 
 ## Installation
 
+### From GitHub Releases (Recommended)
+1. Go to the [Releases](https://github.com/YOUR_USERNAME/tab-memory-saver/releases) page
+2. Download the latest `tab-memory-saver-v*.zip` file
+3. Extract the ZIP file to a folder
+4. Follow the manual installation steps below
+
 ### From Chrome Web Store
 *(Coming soon)*
 
