@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Memory Saver</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>
+      <span class="logo">⚡</span>
+      Tab Memory Saver
+    </h1>
+    <a href="#" class="settings-link" id="open-settings">
+      <span>⚙️</span>
+      Settings
+    </a>
+  </div>
+
+  <!-- Tab Count -->
+  <div class="tab-count">
+    <div class="tab-count-value" id="total-tabs">0</div>
+    <div class="tab-count-label">Open Tabs</div>
+  </div>
+
+  <!-- Current Mode -->
+  <div class="mode-badge">
+    <div class="mode-info">
+      <div class="mode-icon" id="mode-icon">💤</div>
+      <div class="mode-text">
+        <h3 id="mode-title">Suspend Mode</h3>
+        <p id="mode-desc">Inactive tabs are suspended</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="btn btn-primary" id="suspend-all-btn">
+      <span class="btn-icon">💤</span>
+      Suspend All Inactive Tabs
+    </button>
+    <button class="btn btn-secondary" id="suspend-current-btn">
+      <span class="btn-icon">⏸️</span>
+      Suspend Current Tab
+    </button>
+  </div>
+
+  <!-- Recovery Section -->
+  <div class="recovery-section" id="recovery-section" style="display: none;">
+    <div class="recovery-header">
+      <h3>Recently Closed</h3>
+      <span class="recovery-count" id="recovery-count">0</span>
+    </div>
+    <div class="recovery-list" id="recovery-list">
+      <div class="recovery-empty">No recently closed tabs</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Click a suspended tab to restore it
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
