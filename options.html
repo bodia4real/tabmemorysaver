@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Memory Saver - Settings</title>
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tab Memory Saver</h1>
+      <p>Configure how inactive tabs are managed</p>
+    </header>
+
+    <!-- Mode Selection -->
+    <section class="settings-section">
+      <h2>
+        <span class="icon">⚡</span>
+        Tab Management Mode
+      </h2>
+      <div class="radio-group" id="mode-group">
+        <label class="radio-option" data-value="suspend">
+          <input type="radio" name="mode" value="suspend">
+          <span class="radio-custom"></span>
+          <div class="radio-content">
+            <h3>Suspend Inactive Tabs</h3>
+            <p>Keep tabs open but unload them from memory. Click to restore instantly.</p>
+          </div>
+        </label>
+        <label class="radio-option" data-value="delete">
+          <input type="radio" name="mode" value="delete">
+          <span class="radio-custom"></span>
+          <div class="radio-content">
+            <h3>Close Inactive Tabs</h3>
+            <p>Automatically close tabs after inactivity. Tabs are saved for recovery.</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Timing Settings -->
+    <section class="settings-section">
+      <h2>
+        <span class="icon">⏱️</span>
+        Inactivity Threshold
+      </h2>
+      <div class="form-group">
+        <label for="threshold">Consider a tab inactive after:</label>
+        <select id="threshold">
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="90">1 hour 30 minutes</option>
+          <option value="120">2 hours</option>
+          <option value="180">3 hours</option>
+          <option value="240">4 hours</option>
+        </select>
+        <p class="hint">Tabs inactive longer than this will be suspended or closed.</p>
+      </div>
+    </section>
+
+    <!-- Whitelist -->
+    <section class="settings-section">
+      <h2>
+        <span class="icon">🛡️</span>
+        Whitelist
+      </h2>
+      <div class="form-group">
+        <label for="whitelist">Never suspend/close these domains:</label>
+        <textarea id="whitelist" placeholder="gmail.com&#10;github.com&#10;youtube.com"></textarea>
+        <p class="hint">Enter one domain per line. Subdomains are included automatically.</p>
+      </div>
+    </section>
+
+    <!-- Exclusions -->
+    <section class="settings-section">
+      <h2>
+        <span class="icon">⚙️</span>
+        Additional Options
+      </h2>
+      <div class="checkbox-group">
+        <label class="checkbox-option">
+          <input type="checkbox" id="exclude-pinned">
+          <span class="checkbox-custom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="checkbox-label">Exclude pinned tabs</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" id="show-notifications">
+          <span class="checkbox-custom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="checkbox-label">Show notifications when tabs are closed</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Save Actions -->
+    <div class="save-section">
+      <button class="btn btn-secondary" id="reset-btn">Reset to Defaults</button>
+      <button class="btn btn-primary" id="save-btn">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Settings saved!</div>
+
+  <script src="options.js"></script>
+</body>
+</html>
